@@ -1,0 +1,369 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Mappatura dei Design Tokens di Figma nelle utility di Tailwind v4 */
+@theme {
+  /* =========================================================
+     1. COLORI SEMANTICI
+     Uso: bg-surface-primary, text-text-muted, border-border-subtle
+     ========================================================= */
+  --color-surface-canvas: var(--color-surface-canvas-base);
+  --color-surface-primary: var(--color-surface-primary-base);
+  --color-surface-secondary: var(--color-surface-secondary-base);
+  --color-surface-tinted: var(--color-surface-tinted-base);
+  --color-surface-feature: var(--color-surface-feature-base);
+  --color-surface-accent: var(--color-surface-accent-base);
+  --color-surface-logo: var(--color-surface-logo-base);
+
+  --color-border-canvas: var(--color-border-canvas-base);
+  --color-border-placeholder: var(--color-border-placeholder-base);
+  --color-border-subtle: var(--color-border-subtle-base);
+
+  --color-text-primary: var(--color-text-primary-foreground);
+  --color-text-secondary: var(--color-text-secondary-foreground);
+  --color-text-supporting: var(--color-text-supporting-foreground);
+  --color-text-muted: var(--color-text-muted-foreground);
+  --color-text-accent: var(--color-text-accent-foreground);
+  --color-text-inverse: var(--color-text-inverse-foreground);
+  --color-text-badge: var(--color-text-badge-foreground);
+  --color-text-guidance: var(--color-text-guidance-foreground);
+  --color-text-on-feature: var(--color-text-on-feature-foreground);
+
+  --color-action-primary: var(--color-action-primary-base);
+  --color-action-inverse: var(--color-action-inverse-base);
+
+  --color-badge-primary: var(--color-badge-primary-base);
+  --color-badge-secondary: var(--color-badge-secondary-base);
+
+  --color-media-primary: var(--color-media-primary-base);
+  --color-media-secondary: var(--color-media-secondary-base);
+  --color-media-neutral: var(--color-media-neutral-base);
+  --color-media-embed: var(--color-media-embed-base);
+
+  --color-icon-primary: var(--color-icon-primary-base);
+
+  /* =========================================================
+     2. TIPOGRAFIA (Font Family, Sizes, Line-Height, Tracking)
+     ========================================================= */
+  --font-sans: var(--type-font-family), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid / Responsive Font Sizes (es. text-display, text-section) */
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--leading-display-72);
+  --text-display--letter-spacing: var(--tracking-display);
+
+  --text-page-title: var(--type-page-title);
+  --text-page-title--line-height: var(--leading-page-title-48);
+  --text-page-title--letter-spacing: var(
+    --type-heading-page-tracking-default-4xl
+  );
+
+  --text-cta: var(--type-cta);
+  --text-cta--line-height: var(--leading-cta-60);
+  --text-cta--letter-spacing: var(--type-heading-cta-tracking-primary-5xl);
+
+  --text-featured: var(--type-featured);
+  --text-featured--line-height: var(--leading-featured-40);
+  --text-featured--letter-spacing: var(
+    --type-heading-section-tracking-featured-xxxl
+  );
+
+  --text-section: var(--type-section);
+  --text-section--line-height: var(--leading-section-36);
+  --text-section--letter-spacing: var(
+    --type-heading-section-tracking-primary-xxl
+  );
+
+  --text-subsection: var(--type-subsection);
+  --text-subsection--line-height: var(--leading-subsection-32);
+  --text-subsection--letter-spacing: var(
+    --type-heading-section-tracking-secondary-xl
+  );
+
+  --text-navigation: var(--type-navigation);
+  --text-navigation--line-height: var(--leading-navigation);
+
+  /* Semantic Body & Card Sizes */
+  --text-body-intro: var(--type-body-size-intro-l);
+  --text-body-intro--line-height: var(--type-body-leading-intro-l);
+
+  --text-body-lead: var(--type-body-size-lead-m);
+  --text-body-lead--line-height: var(--type-body-leading-lead-m);
+
+  --text-body: var(--type-body-size-primary-s);
+  --text-body--line-height: var(--type-body-leading-primary-s);
+
+  --text-body-compact: var(--type-body-size-compact-xs);
+  --text-body-compact--line-height: var(--type-body-leading-compact-xs);
+
+  --text-card-title: var(--type-heading-card-size-default-l);
+  --text-card-title--line-height: var(--type-heading-card-leading-default-l);
+  --text-card-title--letter-spacing: var(
+    --type-heading-card-tracking-default-l
+  );
+
+  --text-badge: var(--type-label-size-badge-xs);
+  --text-badge--line-height: var(--type-label-leading-badge-xs);
+
+  /* Brand wordmark (header / drawer) & media captions */
+  --text-brand: var(--type-brand-size-primary-l);
+  --text-brand--line-height: var(--type-brand-leading-primary-l);
+
+  --text-caption: var(--type-media-caption-size-secondary-xxs);
+  --text-caption--line-height: var(--type-media-caption-leading-secondary-xxs);
+
+  /* Nav link atom (Figma: type-label-navigation · fixed 16/24, used by the
+     desktop Nav link row and the Mobile side menu rows) */
+  --text-nav-link: var(--type-label-size-navigation-s);
+  --text-nav-link--line-height: var(--type-label-leading-navigation-s);
+
+  /* Button label (Figma: type-label-primary · 16/24 medium) */
+  --text-label: var(--type-label-size-primary-s);
+  --text-label--line-height: var(--type-label-leading-primary-s);
+
+  /* Media placeholder label (Figma: type-media-label-primary) */
+  --text-media-label: var(--type-media-label-size-primary-s);
+  --text-media-label--line-height: var(--type-media-label-leading-primary-s);
+
+  /* Site footer captions (Figma: type-caption-footer-primary / -secondary) */
+  --text-footer: var(--type-caption-footer-size-primary-xs);
+  --text-footer--line-height: var(--type-caption-footer-leading-primary-xs);
+  --text-footer-secondary: var(--type-caption-footer-size-secondary-xxs);
+  --text-footer-secondary--line-height: var(
+    --type-caption-footer-leading-secondary-xxs
+  );
+
+  /* Molecule / organism text styles (Figma Typography/* styles) */
+  /* type-heading-feature: semibold 30/36 → 26/32 (fluid section size) */
+  --text-feature-title: var(--type-section);
+  --text-feature-title--line-height: var(--leading-section-36);
+  --text-feature-title--letter-spacing: var(
+    --type-heading-feature-tracking-default-xxl
+  );
+  /* type-heading-panel: semibold 24/32 (Numbered media card) */
+  --text-panel-title: var(--type-heading-panel-size-default-xl);
+  --text-panel-title--line-height: var(--type-heading-panel-leading-default-xl);
+  --text-panel-title--letter-spacing: var(
+    --type-heading-panel-tracking-default-xl
+  );
+  /* type-heading-card-compact: semibold 18/26 (Info panel, Captioned detail) */
+  --text-card-title-compact: var(--type-heading-card-size-compact-m);
+  --text-card-title-compact--line-height: var(
+    --type-heading-card-leading-compact-m
+  );
+  --text-card-title-compact--letter-spacing: var(
+    --type-heading-card-tracking-compact-m
+  );
+  /* type-heading-info: semibold 18/28 (Profile name) */
+  --text-info-title: var(--type-heading-info-size-default-m);
+  --text-info-title--line-height: var(--type-heading-info-leading-default-m);
+  --text-info-title--letter-spacing: var(--type-heading-info-tracking-default-m);
+  /* type-heading-cta-secondary: regular 30/36 → 26/32 (Compact CTA) */
+  --text-cta-compact: var(--type-section);
+  --text-cta-compact--line-height: var(--leading-section-36);
+  --text-cta-compact--letter-spacing: var(
+    --type-heading-cta-tracking-secondary-xxl
+  );
+  /* type-heading-group: semibold 14/20 (Reference group title) */
+  --text-group-title: var(--type-heading-group-size-default-xs);
+  --text-group-title--line-height: var(--type-heading-group-leading-default-xs);
+  /* type-body-secondary 14/22 · type-body-relaxed 16/26 */
+  --text-body-secondary: var(--type-body-size-secondary-xs);
+  --text-body-secondary--line-height: var(--type-body-leading-secondary-xs);
+  --text-body-relaxed: var(--type-body-size-relaxed-s);
+  --text-body-relaxed--line-height: var(--type-body-leading-relaxed-s);
+  /* type-caption-emphasis: bold 18/28 (App screen caption) */
+  --text-caption-emphasis: var(--type-caption-size-emphasis-m);
+  --text-caption-emphasis--line-height: var(--type-caption-leading-emphasis-m);
+  /* type-label-compact: semibold 12/20 (Tag) */
+  --text-tag: var(--type-label-size-compact-xxs);
+  --text-tag--line-height: var(--type-label-leading-compact-xxs);
+  /* type-label-reference: regular 12/18 (Citation + number) */
+  --text-reference: var(--type-label-size-reference-xxs);
+  --text-reference--line-height: var(--type-label-leading-reference-xxs);
+
+  /* =========================================================
+     3. SPAZIATURE (Inset / Padding & Gap Responsive)
+     Uso: px-page-gutter, py-section-96, gap-cards-32
+     ========================================================= */
+  --spacing-page-gutter: var(--inset-page-gutter-20-40);
+  --spacing-nav-inset: var(--inset-navigation-8-20);
+  --spacing-nav-gap: var(--gap-navigation-12-32);
+
+  /* Section Vertical Padding */
+  --spacing-section-48: var(--inset-section-40-48);
+  --spacing-section-64: var(--inset-section-40-64);
+  --spacing-section-80: var(--inset-section-40-80);
+  --spacing-section-96: var(--inset-section-40-96);
+  --spacing-section-112: var(--inset-section-40-112);
+  --spacing-section-144: var(--inset-section-40-144);
+  --spacing-section-176: var(--inset-section-40-176);
+  --spacing-section-224: var(--inset-section-40-224);
+
+  /* Card & Panel Insets */
+  --spacing-card-32: var(--inset-card-16-32);
+  --spacing-card-18: var(--inset-card-16-18);
+  --spacing-panel-24: var(--inset-panel-16-24);
+  --spacing-cta-68: var(--inset-cta-32-68);
+  --spacing-cta-36: var(--inset-cta-32-36);
+
+  /* Layout Gaps */
+  --spacing-stack-108: var(--gap-stack-24-108);
+  --spacing-stack-96: var(--gap-stack-24-96);
+  --spacing-stack-104: var(--gap-stack-24-104);
+  --spacing-section-gap-48: var(--gap-section-24-48);
+  --spacing-section-gap-40: var(--gap-section-24-40);
+  --spacing-section-gap-36: var(--gap-section-24-36);
+  --spacing-section-gap-32: var(--gap-section-24-32);
+  --spacing-cards-58: var(--gap-cards-20-58);
+  --spacing-cards-40: var(--gap-cards-20-40);
+  --spacing-cards-32: var(--gap-cards-20-32);
+  --spacing-cards-20: var(--gap-cards-20-20);
+
+  /* Component-level insets & gaps (Figma Semantic/s·m·l bindings) */
+  --spacing-inset-s: var(--space-inset-default-s); /* 8 */
+  --spacing-inset-m: var(--space-inset-default-m); /* 12 */
+  --spacing-inset-l: var(--space-inset-default-l); /* 16 */
+  --spacing-gap-m: var(--space-gap-default-m); /* 12 */
+  --spacing-gap-compact-card: var(--space-gap-compact-card-s); /* 10 */
+  --spacing-gap-media-caption: var(--space-gap-media-caption-xs); /* 5 */
+  --spacing-header-block: var(--space-inset-header-block-l); /* 20 */
+  --spacing-touch: var(--space-scale-48-4xl); /* 48 · Menu button & drawer rows */
+  --spacing-button-inline: var(--space-inset-button-inline-xl); /* 22 */
+
+  /* Hero (Figma 1:137 desktop · 21:2251 mobile) */
+  --spacing-section-8xl: var(--space-inset-section-8xl); /* 96 fixed (hero top) */
+  --spacing-hero-bottom: var(--inset-section-36-96); /* 36 → 96 */
+  --spacing-gap-hero-copy: var(--space-gap-hero-copy-l); /* 20 */
+  /* Raw Figma sizes, not variable-bound: */
+  --container-hero: 1176px; /* Hero content max width */
+  --container-hero-copy: 448px; /* Hero text max width */
+  --spacing-hero-content: 620px; /* desktop Hero content min height (812 total) */
+  --spacing-hero-mobile: 784px; /* 360 px example frame height */
+
+  /* Page organisms (Figma templates 1:378 … 1:417 · 360 px frames 21:*) */
+  /* Fluid section insets bound in the templates */
+  --spacing-page-title: var(--inset-section-28-144); /* 28 → 144 (clears overlaid header) */
+  --spacing-section-28-64: var(--inset-section-28-64); /* Feature · intro top */
+  --spacing-section-28-40: var(--inset-section-28-40); /* Feature rows */
+  --spacing-section-172: var(--inset-section-40-172); /* References top */
+  --spacing-section-gap-24: var(--gap-section-16-24); /* Acknowledgements */
+  --spacing-cta-24: var(--inset-cta-20-24); /* CTA panel inline */
+  --spacing-panel-gap: var(--gap-panel-20-24); /* Panel media ↔ copy */
+  /* Fixed component spacing (Figma Semantic/* bindings) */
+  --spacing-gap-s: var(--space-gap-default-s); /* 8 */
+  --spacing-gap-l: var(--space-gap-default-l); /* 16 */
+  --spacing-gap-xl: var(--space-gap-default-xl); /* 24 */
+  --spacing-gap-compact: var(--space-gap-compact-xs); /* 6 */
+  --spacing-gap-panel-content: var(--space-gap-panel-content-m); /* 14 */
+  --spacing-gap-feature-copy: var(--space-gap-feature-copy-l); /* 18 */
+  --spacing-gap-reference-group: var(--space-gap-reference-group-xl); /* 28 */
+  --spacing-gap-text-card-row: var(--space-gap-text-card-row-l); /* 15.5 */
+  --spacing-gap-section-32: var(--space-gap-section-xxl); /* 32 */
+  --spacing-gap-section-36: var(--space-gap-section-36-xxl); /* 36 */
+  --spacing-gap-profile-rows: var(--space-gap-profile-rows-5xl); /* 56 */
+  --spacing-inset-xxs: var(--space-inset-default-xxs); /* 2 */
+  --spacing-inset-xl: var(--space-inset-default-xl); /* 24 */
+  --spacing-inset-media-card: var(--space-inset-media-card-l); /* 18 */
+  --spacing-section-32: var(--space-gap-section-xxl); /* 32 fixed (Testing top) */
+  /* Raw Figma content widths, not variable-bound (max-width only, fluid below): */
+  --container-copy: 576px; /* Section intro, compact CTA, conclusions */
+  --container-feature: 1104px; /* Feature columns */
+  --container-feature-copy: 448px; /* Feature text */
+  --container-cards: 1024px; /* Abstract/text cards, wide CTA, feedback panels */
+  --container-scenarios: 1280px; /* Scenario rows */
+  --container-details: 1232px; /* Detail card row */
+  --container-technology: 1160px; /* Technology columns */
+  --container-showcase: 896px; /* App screens, testing panels */
+  --container-team: 768px; /* Team profiles */
+  --container-references: 512px; /* Reference groups */
+  --container-list: 360px; /* Acknowledgement list */
+  --container-caption: 320px; /* Captioned detail caption */
+  --container-embed: 1080px; /* Embed · Prototype / Demo media */
+  --container-diagram: 1000px; /* Architecture diagram */
+  --container-presentation: 704px; /* Presentation media */
+  --container-posters: 872px; /* Poster row */
+  --container-logo: 163px; /* Institution logo */
+  --container-portrait: 160px; /* Profile portrait */
+  --container-phone: 260px; /* App screen */
+
+  /* Media placeholder device radius — Figma radii are NOT variable-bound
+     (raw 4 / 6 / 8 / 28 px); 4/6/8 use Tailwind's rounded-sm/md/lg. */
+  --radius-device: 1.75rem;
+
+  /* Desktop header backdrop blur (Figma: background blur 3px, unbound) */
+  --blur-header: 3px;
+
+  /* =========================================================
+     3b. MEDIA SLOT RATIOS (WRT-06 · UI Kit presets)
+     Uso: aspect-feature, aspect-poster, aspect-phone …
+     ========================================================= */
+  --aspect-hero-circle: 1 / 1;
+  --aspect-feature: 14 / 11;
+  --aspect-scenario: 369 / 208;
+  --aspect-square: 1 / 1;
+  --aspect-portrait: 1 / 1;
+  --aspect-poster: 420 / 593;
+  --aspect-wide-diagram: 1000 / 563;
+  --aspect-tall-screen: 6 / 13;
+  --aspect-phone: 65 / 141;
+  --aspect-embed: 3 / 2; /* Figma Embeds / Embed 1080×720 */
+  --aspect-presentation: 352 / 199; /* Figma Embeds / Presentation 704×398 */
+  --aspect-institution-logo: 163 / 120;
+}
+
+/* =========================================================
+   4. STILI BASE & RESET PULITO (Compatibile HTML-to-Framer)
+   ========================================================= */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-canvas);
+    color: var(--color-text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Contenitore standard allineato alla griglia Figma 1512px */
+  .container-report {
+    width: 100%;
+    max-width: 1512px;
+    margin-inline: auto;
+    padding-inline: var(--spacing-page-gutter);
+  }
+}
+
+/* =========================================================
+   5. HERO READABILITY SCRIM (Figma 75:2124 / 75:2143)
+   Theme-aware: fades surface-canvas over the Hero background.
+   Mobile = vertical (copy at the bottom), desktop = horizontal (copy left).
+   Stop opacities copied from the Figma mask gradients.
+   ========================================================= */
+@utility hero-scrim {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 24%,
+    color-mix(in oklab, var(--color-surface-canvas) 91%, transparent) 52%,
+    color-mix(in oklab, var(--color-surface-canvas) 96%, transparent) 68%,
+    color-mix(in oklab, var(--color-surface-canvas) 98%, transparent) 100%
+  );
+
+  @media (width >= 48rem) {
+    background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-surface-canvas) 97%, transparent) 0%,
+      color-mix(in oklab, var(--color-surface-canvas) 92%, transparent) 41%,
+      color-mix(in oklab, var(--color-surface-canvas) 52%, transparent) 66%,
+      transparent 100%
+    );
+  }
+}

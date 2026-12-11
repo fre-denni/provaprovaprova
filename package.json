@@ -1,0 +1,44 @@
+{
+  "name": "lsf-webreport-template-2027",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+      "node": "22.x"
+    },
+  "scripts": {
+    "dev": "astro dev",
+    "setup:github": "astro dev --mode github",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "tokens": "node build-tokens.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/vercel": "^8.0.4",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^5.15.9",
+    "clsx": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@figma/code-connect": "^2.2.0",
+    "@types/node": "^26.6.11",
+    "style-dictionary": "^5.3.2"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true,
+    "sharp@0.34.5": true,
+    "esbuild@0.24.2": true
+  }
+}

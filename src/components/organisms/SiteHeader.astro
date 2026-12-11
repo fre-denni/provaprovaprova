@@ -1,0 +1,92 @@
+---
+/**
+ * SiteHeader — 03 · Organisms · Site chrome (WRT-08)
+ *
+ * Always fixed to the top with a backdrop blur (blur-header), transparent at
+ * rest so the page shows through.
+ * ≥ 768px · Figma "Site header" (1:122): fixed over the first section
+ *   (Hero / Page title). Fills with surface-primary while the pointer is
+ *   inside (or keyboard focus is inside). Wordmark left, Nav link row right;
+ *   sub-pages open in a hover / focus-within list with a caret that flips
+ *   while open — not specified in Figma (see handoff).
+ * < 768px · Figma "Mobile site header" (23:2161): sticky at the top (keeps its
+ *   place in the flow), wordmark + 48px Menu button (Open). Fills with
+ *   surface-primary while the drawer is open (Menu button aria-expanded).
+ */
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
+import MenuButton from "../atoms/MenuButton.astro";
+import NavLink from "../atoms/NavLink.astro";
+import Wordmark from "../atoms/Wordmark.astro";
+import type { NavItem } from "../../types/report";
+import { cn } from "../../lib/utils";
+import MobileDrawer from "./MobileDrawer.astro";
+
+interface Props {
+  wordmark: string;
+  navigation: ReadonlyArray<NavItem>;
+}
+
+const { wordmark, navigation } = Astro.props;
+const currentPath = Astro.url.pathname;
+const drawerId = "mobile-drawer";
+
+const normalize = (p: string) => (p.length > 1 ? p.replace(/\/$/, "") : p);
+const isCurrent = (href?: string) => !!href && normalize(href) === normalize(currentPath);
+// Parent of the current sub-page (e.g. "System" while on /system/app).
+const isSection = (href?: string) =>
+  !!href && href !== "/" && normalize(currentPath).startsWith(`${normalize(href)}/`);
+
+---
+
+<header
+  class="sticky top-0 z-20 flex w-full items-center justify-between bg-transparent px-page-gutter py-inset-s backdrop-blur-header transition-colors duration-200 has-[[aria-expanded=true]]:bg-surface-primary md:fixed md:inset-x-0 md:py-header-block md:hover:bg-surface-primary md:focus-within:bg-surface-primary"
+>
+  {/* Atoms / Brand / Wordmark (1:9) */}
+  <Wordmark label={wordmark} />
+
+  {/* Navigation links slot · Nav link row */}
+  <nav aria-label="Main" class="hidden md:flex">
+    <ul class="flex flex-row items-center gap-gap-m">
+      {navigation.map((item) => {
+        const hasSub = !!item.subItems && item.subItems.length > 0;
+        const parentHref = item.href || item.subItems?.[0]?.href;
+        return (
+          <li class={cn("relative flex", hasSub && "group")}>
+            <NavLink
+              label={item.label}
+              href={parentHref}
+              current={isCurrent(item.href) ? "page" : isSection(item.href) ? "true" : undefined}
+              hasPopup={hasSub}
+            >
+              {hasSub && (
+                <CaretDownIcon
+                  size={16}
+                  weight="bold"
+                  aria-hidden="true"
+                  className="shrink-0 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
+                />
+              )}
+            </NavLink>
+            {hasSub && (
+              <ul
+                class="absolute top-full left-0 hidden min-w-full flex-col bg-surface-primary py-inset-s group-hover:flex group-focus-within:flex"
+                aria-label={`${item.label} sub-pages`}
+              >
+                {item.subItems!.map((sub) => (
+                  <li class="flex">
+                    <NavLink label={sub.label} href={sub.href} current={isCurrent(sub.href) ? "page" : undefined} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  {/* Atoms / Navigation / Menu button · Open (23:2144) */}
+  <MenuButton action="open" controls={drawerId} class="md:hidden" />
+</header>
+
+<MobileDrawer id={drawerId} navigation={navigation} currentPath={currentPath} />
